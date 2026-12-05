@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Nav from '../components/Nav.astro'
+import FAQ from '../components/FAQ.astro'
+import Footer from '../components/Footer.astro'
+---
+
+<Layout title="FAQ" description="Frequently asked questions about Arcadia Cleaning Company — pricing, scheduling, cleaning products, recurring services, and service coverage." canonical="https://arcadiacleanpros.com/faq/">
+<Nav />
+<main>
+  <section class="pt-28 pb-12 md:pt-36 md:pb-16 bg-warm">
+    <div class="container-wide text-center">
+      <h1 class="section-title mb-4">Frequently Asked Questions</h1>
+      <p class="text-stone-600 text-lg leading-relaxed max-w-xl mx-auto">Everything you need to know about our cleaning services.</p>
+    </div>
+  </section>
+  <FAQ />
+</main>
+<Footer />
+</Layout>

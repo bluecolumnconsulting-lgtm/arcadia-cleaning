@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Nav from '../components/Nav.astro'
+import QuoteCalculator from '../components/QuoteCalculator.astro'
+import CommercialForm from '../components/CommercialForm.astro'
+import Footer from '../components/Footer.astro'
+---
+
+<Layout title="Get a Free Quote" description="Request a free cleaning estimate from Arcadia Cleaning Company. Residential quote calculator and commercial cleaning proposals for the Phoenix Valley." canonical="https://arcadiacleanpros.com/quote/">
+<Nav />
+<main>
+  <section class="pt-28 pb-12 md:pt-36 md:pb-16 bg-warm">
+    <div class="container-wide text-center">
+      <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">Get a Free Quote</p>
+      <h1 class="section-title mb-4">Your Estimate Awaits</h1>
+      <p class="text-stone-600 text-lg leading-relaxed max-w-xl mx-auto">Use our instant quote calculator for residential estimates, or fill out the commercial form for a custom proposal.</p>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <div class="border-b border-stone-200 bg-white">
+    <div class="container-wide flex gap-8">
+      <a href="#residential" class="pb-4 text-sm font-semibold text-arcadia-600 border-b-2 border-arcadia-600 transition-colors">Residential Estimate</a>
+      <a href="#commercial" class="pb-4 text-sm font-medium text-stone-500 hover:text-arcadia-600 transition-colors">Commercial Proposal</a>
+    </div>
+  </div>
+
+  <div id="residential">
+    <QuoteCalculator />
+  </div>
+
+  <div id="commercial">
+    <CommercialForm />
+  </div>
+</main>
+<Footer />
+</Layout>

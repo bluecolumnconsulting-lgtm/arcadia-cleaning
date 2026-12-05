@@ -1,46 +1,44 @@
-# Astro Starter Kit: Basics
+# Arcadia Cleaning Company
 
-```sh
-npm create astro@latest -- --template basics
+**arcadiacleanpros.com** — A higher standard of clean.
+
+Professional residential and commercial cleaning services across the Phoenix Valley.
+
+## Tech Stack
+
+- **Astro** — Static site generation
+- **TypeScript** — Type-safe code
+- **Tailwind CSS** — Utility-first styling
+- **Cloudflare Pages** — Hosting & deployment
+
+## Project Structure
+
+```
+src/
+  config/pricing.ts     — Centralized pricing formulas
+  components/           — Reusable UI components
+  layouts/Layout.astro  — Base layout with SEO & structured data
+  pages/                — Route pages
+  styles/global.css     — Brand styles & Tailwind theme
+public/                 — Static assets
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Development
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```bash
+npm run dev        # Local dev server
+npm run build      # Production build to dist/
+npm run preview    # Preview production build
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Pricing
 
-## 🧞 Commands
+All pricing formulas are centralized in `src/config/pricing.ts`. Update rates, add-ons, and discounts there without touching any component code.
 
-All commands are run from the root of the project, from a terminal:
+## Deployment
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Deploys automatically via Cloudflare Pages from the `main` branch.
 
-## 👀 Want to learn more?
+## Sister Company
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+[Arcadia Fence & Gate](https://arcadiafenceaz.com)

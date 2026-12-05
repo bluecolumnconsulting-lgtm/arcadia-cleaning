@@ -1,0 +1,67 @@
+---
+const reasons = [
+  {
+    title: 'Locally Owned & Operated',
+    description: 'We live and work in the Phoenix Valley. Every cleaning supports a local family, not a corporate franchise.',
+    icon: 'house',
+  },
+  {
+    title: 'Convenient Scheduling',
+    description: 'Book online in minutes. Morning, afternoon, or weekend slots available to fit your schedule.',
+    icon: 'calendar',
+  },
+  {
+    title: 'Transparent Estimates',
+    description: 'Upfront pricing with no hidden fees. What we quote is what you pay — no surprises.',
+    icon: 'document',
+  },
+  {
+    title: 'Attention to Detail',
+    description: 'We clean like we mean it. Every baseboard, every corner, every surface that matters.',
+    icon: 'sparkles',
+  },
+  {
+    title: 'Flexible Cleaning Plans',
+    description: 'Customize frequency, scope, and add-ons. Your home, your rules, your schedule.',
+    icon: 'adjust',
+  },
+  {
+    title: 'Residential & Commercial',
+    description: 'One company for your home and your business. Consistent quality, one relationship.',
+    icon: 'building',
+  },
+]
+
+const icons: Record<string, string> = {
+  house: 'M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205 3 1m1.5.5-1.5-.5M6.75 7.364V3h-3v18m3-13.636 10.5-3.819',
+  calendar: 'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5',
+  document: 'M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z',
+  sparkles: 'M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z',
+  adjust: 'M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75',
+  building: 'M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21',
+}
+---
+
+<section class="section-padding bg-warm">
+  <div class="container-wide">
+    <div class="text-center mb-14">
+      <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">Why Arcadia</p>
+      <h2 class="section-title mb-4">The Arcadia Difference</h2>
+      <p class="section-subtitle mx-auto">We're not a franchise. We're your neighbors — and we take pride in every home and business we clean.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      {reasons.map(r => (
+        <div class="card">
+          <div class="w-10 h-10 rounded-lg bg-arcadia-100 flex items-center justify-center mb-4 text-arcadia-600">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d={icons[r.icon]} />
+            </svg>
+          </div>
+          <h3 class="text-lg font-serif font-semibold text-arcadia-800 mb-2">{r.title}</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">{r.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

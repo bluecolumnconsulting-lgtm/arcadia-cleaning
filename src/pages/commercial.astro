@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Nav from '../components/Nav.astro'
+import CommercialForm from '../components/CommercialForm.astro'
+import Footer from '../components/Footer.astro'
+---
+
+<Layout title="Commercial Cleaning" description="Professional commercial cleaning services for Phoenix Valley businesses — offices, retail, medical practices, property managers, and more." canonical="https://arcadiacleanpros.com/commercial/">
+<Nav />
+<main>
+  <section class="pt-28 pb-16 md:pt-36 md:pb-20 bg-arcadia-800 text-white">
+    <div class="container-wide">
+      <p class="text-gold-300 text-sm font-medium tracking-widest uppercase mb-3">Commercial Cleaning</p>
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight mb-6">Commercial & Office Cleaning</h1>
+      <p class="text-stone-300 text-lg leading-relaxed max-w-2xl">A clean workplace is a productive workplace. We provide professional, reliable commercial cleaning that keeps your business looking its best.</p>
+    </div>
+  </section>
+
+  <section class="section-padding bg-white">
+    <div class="container-wide">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-16">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-serif font-semibold text-arcadia-800 mb-4">Why Choose Arcadia for Your Business?</h2>
+          <p class="text-stone-600 leading-relaxed mb-6">We understand that commercial cleaning requires consistency, discretion, and professionalism. Our teams are trained to work around your schedule — before hours, after hours, or weekends — so your operations are never disrupted.</p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start gap-3 text-sm text-stone-700"><svg class="w-5 h-5 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Flexible scheduling — nights, weekends, or during business hours</li>
+            <li class="flex items-start gap-3 text-sm text-stone-700"><svg class="w-5 h-5 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Consistent team assigned to your facility</li>
+            <li class="flex items-start gap-3 text-sm text-stone-700"><svg class="w-5 h-5 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Custom cleaning plans tailored to your facility</li>
+            <li class="flex items-start gap-3 text-sm text-stone-700"><svg class="w-5 h-5 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Eco-friendly products available on request</li>
+            <li class="flex items-start gap-3 text-sm text-stone-700"><svg class="w-5 h-5 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Liability insured for commercial work</li>
+          </ul>
+        </div>
+        <div class="rounded-xl overflow-hidden shadow-sm bg-arcadia-50 h-80 flex items-center justify-center">
+          <div class="text-center p-8">
+            <svg class="w-16 h-16 text-arcadia-200 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" /></svg>
+            <p class="text-stone-400 text-sm">Commercial photography coming soon</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Facility types -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-16">
+        {['Office Buildings', 'Retail Stores', 'Medical & Dental', 'Restaurants', 'Warehouses', 'Apartment Communities', 'Schools & Daycares', 'Religious Facilities'].map(t => (
+          <div class="card text-center py-6">
+            <span class="text-sm font-semibold text-arcadia-700">{t}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="text-center bg-arcadia-50 rounded-2xl p-10 md:p-14">
+        <h2 class="text-2xl md:text-3xl font-serif font-semibold text-arcadia-800 mb-4">Ready to Get Started?</h2>
+        <p class="text-stone-600 max-w-lg mx-auto mb-8">Request a custom commercial cleaning proposal. We'll review your facility and provide a detailed quote within 24 hours.</p>
+        <a href="#commercial-form" class="btn-primary text-base px-8 py-3.5">Request Commercial Estimate</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="commercial-form">
+    <CommercialForm />
+  </div>
+</main>
+<Footer />
+</Layout>

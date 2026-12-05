@@ -1,0 +1,76 @@
+---
+const services = [
+  {
+    title: 'Standard House Cleaning',
+    description: 'General tidying, dusting, vacuuming, mopping, and surface cleaning to keep your home fresh every visit.',
+    href: '/residential',
+    gradient: 'from-arcadia-500 to-arcadia-700',
+  },
+  {
+    title: 'Deep Cleaning',
+    description: 'Thorough cleaning of every surface — inside cabinets, baseboards, fixtures, and hard-to-reach areas.',
+    href: '/residential#deep',
+    gradient: 'from-arcadia-600 to-arcadia-800',
+  },
+  {
+    title: 'Recurring Housekeeping',
+    description: 'Regular maintenance cleaning on your schedule — weekly, biweekly, or monthly — so your home stays consistently clean.',
+    href: '/residential#recurring',
+    gradient: 'from-sand-600 to-arcadia-700',
+  },
+  {
+    title: 'Move-In & Move-Out',
+    description: 'Comprehensive cleaning for residents transitioning between homes. Empty-home specialists.',
+    href: '/residential#move',
+    gradient: 'from-arcadia-500 to-sand-700',
+  },
+  {
+    title: 'Commercial & Office',
+    description: 'Professional cleaning for offices, retail stores, medical practices, and commercial facilities.',
+    href: '/commercial',
+    gradient: 'from-arcadia-700 to-arcadia-900',
+  },
+  {
+    title: 'Post-Construction',
+    description: 'Construction dust removal, debris cleanup, and final detail cleaning after renovation or new build.',
+    href: '/post-construction',
+    gradient: 'from-sand-500 to-arcadia-800',
+  },
+  {
+    title: 'Property Management & Turnovers',
+    description: 'Rental turnover cleaning between tenants — move-out and re-staging prep combined in one visit.',
+    href: '/residential#property',
+    gradient: 'from-arcadia-600 to-sand-600',
+  },
+]
+---
+
+<section id="services" class="section-padding bg-white">
+  <div class="container-wide">
+    <div class="text-center mb-14">
+      <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">Our Services</p>
+      <h2 class="section-title mb-4">Professional Cleaning for Every Need</h2>
+      <p class="section-subtitle mx-auto">From weekly housekeeping to post-construction cleanup, we handle it all with the same attention to detail.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      {services.map(s => (
+        <a href={s.href} class="card group relative overflow-hidden">
+          <div class={`w-12 h-12 rounded-lg bg-gradient-to-br ${s.gradient} flex items-center justify-center mb-5 text-white`}>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-serif font-semibold text-arcadia-800 mb-2 group-hover:text-arcadia-600 transition-colors">{s.title}</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">{s.description}</p>
+          <span class="inline-flex items-center gap-1 mt-4 text-sm font-medium text-arcadia-600 group-hover:text-arcadia-500 transition-colors">
+            Learn More
+            <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

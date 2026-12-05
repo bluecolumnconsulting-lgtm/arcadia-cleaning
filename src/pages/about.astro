@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Nav from '../components/Nav.astro'
+import Footer from '../components/Footer.astro'
+---
+
+<Layout title="About Us" description="Arcadia Cleaning Company — locally owned and operated, serving the Phoenix Valley with professional residential and commercial cleaning services." canonical="https://arcadiacleanpros.com/about/">
+<Nav />
+<main>
+  <section class="pt-28 pb-16 md:pt-36 md:pb-20 bg-warm">
+    <div class="container-wide">
+      <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">About Us</p>
+      <h1 class="section-title mb-6">Locally Owned. Locally Operated.</h1>
+      <p class="text-stone-600 text-lg leading-relaxed max-w-2xl">Arcadia Cleaning Company was founded on a simple belief: professional cleaning should be thorough, reliable, and transparent. We live and work in the Phoenix Valley — this is our home, and we treat every property like our own.</p>
+    </div>
+  </section>
+
+  <section class="section-padding bg-white">
+    <div class="container-wide">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-serif font-semibold text-arcadia-800 mb-6">Our Story</h2>
+        <div class="prose prose-stone max-w-none space-y-4">
+          <p class="text-stone-600 leading-relaxed">Arcadia Cleaning Company was built to fill a gap in the Phoenix Valley market — professional, reliable cleaning that feels personal, not corporate. We started with a single truck and a commitment to doing the job right, every time.</p>
+          <p class="text-stone-600 leading-relaxed">Today, we serve homes and businesses across the Valley, from Paradise Valley estates to downtown Phoenix offices. Our team shares a common standard: if it's not clean enough for our own homes, it's not clean enough for yours.</p>
+          <p class="text-stone-600 leading-relaxed">We're proud to be part of the Arcadia family of businesses, alongside <a href="https://arcadiafenceaz.com" class="text-arcadia-600 hover:text-arcadia-500 underline">Arcadia Fence & Gate</a>. Same commitment to quality, different specialty.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-warm">
+    <div class="container-wide">
+      <div class="text-center max-w-3xl mx-auto">
+        <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">Values</p>
+        <h2 class="section-title mb-10">What We Stand For</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
+          <div class="card">
+            <h3 class="text-lg font-serif font-semibold text-arcadia-800 mb-2">Quality</h3>
+            <p class="text-sm text-stone-600">Every cleaning is held to the same standard — thorough, consistent, and complete. We don't cut corners.</p>
+          </div>
+          <div class="card">
+            <h3 class="text-lg font-serif font-semibold text-arcadia-800 mb-2">Reliability</h3>
+            <p class="text-sm text-stone-600">We show up when we say we will. No missed appointments, no excuses. Dependability is our foundation.</p>
+          </div>
+          <div class="card">
+            <h3 class="text-lg font-serif font-semibold text-arcadia-800 mb-2">Transparency</h3>
+            <p class="text-sm text-stone-600">Upfront pricing, clear communication, and no hidden fees. What you see is what you get.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<Footer />
+</Layout>

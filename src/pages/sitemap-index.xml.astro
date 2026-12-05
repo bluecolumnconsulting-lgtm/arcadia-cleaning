@@ -1,0 +1,26 @@
+---
+const siteUrl = 'https://arcadiacleanpros.com'
+const pages = [
+  { path: '', priority: '1.0', changefreq: 'weekly' },
+  { path: 'residential/', priority: '0.9', changefreq: 'weekly' },
+  { path: 'commercial/', priority: '0.9', changefreq: 'weekly' },
+  { path: 'post-construction/', priority: '0.8', changefreq: 'monthly' },
+  { path: 'about/', priority: '0.7', changefreq: 'monthly' },
+  { path: 'service-areas/', priority: '0.8', changefreq: 'monthly' },
+  { path: 'quote/', priority: '0.9', changefreq: 'monthly' },
+  { path: 'faq/', priority: '0.7', changefreq: 'monthly' },
+  { path: 'privacy/', priority: '0.3', changefreq: 'yearly' },
+  { path: 'terms/', priority: '0.3', changefreq: 'yearly' },
+]
+---
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {pages.map(p => (
+    <url>
+      <loc>{siteUrl}/{p.path}</loc>
+      <lastmod>{new Date().toISOString().split('T')[0]}</lastmod>
+      <changefreq>{p.changefreq}</changefreq>
+      <priority>{p.priority}</priority>
+    </url>
+  ))}
+</urlset>

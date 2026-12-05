@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Nav from '../components/Nav.astro'
+import Footer from '../components/Footer.astro'
+---
+
+<Layout title="Terms of Service" description="Terms of Service for Arcadia Cleaning Company" canonical="https://arcadiacleanpros.com/terms/">
+<Nav />
+<main>
+  <section class="pt-28 pb-16 md:pt-36 md:pb-20 bg-warm">
+    <div class="container-wide max-w-3xl">
+      <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">Legal</p>
+      <h1 class="section-title mb-6">Terms of Service</h1>
+      <div class="prose prose-stone max-w-none space-y-4 text-stone-600 text-sm leading-relaxed">
+        <p><em>Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</em></p>
+
+        <h2 class="text-lg font-serif font-semibold text-arcadia-800 mt-8 mb-3">Services</h2>
+        <p>Arcadia Cleaning Company provides residential and commercial cleaning services as described on our website. All estimates are preliminary until confirmed in writing.</p>
+
+        <h2 class="text-lg font-serif font-semibold text-arcadia-800 mt-8 mb-3">Scheduling & Cancellation</h2>
+        <p>We require 24 hours notice for cancellations or rescheduling. Late cancellations may incur a fee. We reserve the right to reschedule in the event of inclement weather or emergency.</p>
+
+        <h2 class="text-lg font-serif font-semibold text-arcadia-800 mt-8 mb-3">Payment</h2>
+        <p>Payment is due at the time of service unless other arrangements have been made in writing. We accept major credit cards, debit cards, and electronic transfers.</p>
+
+        <h2 class="text-lg font-serif font-semibold text-arcadia-800 mt-8 mb-3">Limitation of Liability</h2>
+        <p>Arcadia Cleaning Company's liability is limited to the cost of the cleaning service provided. We are not responsible for damage to items not reported within 24 hours of service completion.</p>
+
+        <h2 class="text-lg font-serif font-semibold text-arcadia-800 mt-8 mb-3">Contact</h2>
+        <p>For questions about these terms, contact us at <a href="mailto:hello@arcadiacleanpros.com" class="text-arcadia-600 underline">hello@arcadiacleanpros.com</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<Footer />
+</Layout>

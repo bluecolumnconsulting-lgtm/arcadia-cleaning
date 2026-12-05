@@ -1,0 +1,36 @@
+---
+const steps = [
+  { number: '01', title: 'Tell us about your space.', description: 'Share a few details about your home or business — size, services needed, and your preferred schedule.' },
+  { number: '02', title: 'Receive your estimate.', description: 'We\'ll provide a clear, upfront estimate with no hidden fees. Transparent pricing, every time.' },
+  { number: '03', title: 'Schedule your cleaning.', description: 'Pick a date and time that works for you. Morning, afternoon, or weekend — we\'re flexible.' },
+  { number: '04', title: 'Enjoy a cleaner space.', description: 'Relax while we handle the hard work. Walk into a spotless home or office — every visit guaranteed.' },
+]
+---
+
+<section class="section-padding bg-white">
+  <div class="container-wide">
+    <div class="text-center mb-14">
+      <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">How It Works</p>
+      <h2 class="section-title mb-4">Getting Started Is Simple</h2>
+      <p class="section-subtitle mx-auto">From your first inquiry to your first cleaning — we make it easy.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+      {steps.map(s => (
+        <div class="text-center">
+          <div class="w-14 h-14 rounded-full bg-arcadia-100 flex items-center justify-center mx-auto mb-5">
+            <span class="text-xl font-bold text-arcadia-600 font-serif">{s.number}</span>
+          </div>
+          <h3 class="text-lg font-serif font-semibold text-arcadia-800 mb-2">{s.title}</h3>
+          <p class="text-sm text-stone-600 leading-relaxed max-w-xs mx-auto">{s.description}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="/quote" class="btn-primary text-base px-8 py-3.5">
+        Get Your Free Estimate
+      </a>
+    </div>
+  </div>
+</section>

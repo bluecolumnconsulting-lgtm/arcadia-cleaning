@@ -1,0 +1,135 @@
+---
+const facilityTypes = ['Office Building', 'Retail Store', 'Medical / Dental Practice', 'Restaurant', 'Warehouse', 'Apartment Community', 'School / Daycare', 'Religious Facility', 'Other']
+const frequencies = ['One-Time', 'Weekly', 'Biweekly', 'Monthly', 'Custom Schedule']
+const hoursOptions = ['Before Business Hours (6-8 AM)', 'During Business Hours', 'After Hours (6-10 PM)', 'Weekends', 'Flexible']
+---
+
+<section class="section-padding bg-white">
+  <div class="container-wide max-w-3xl">
+    <div class="text-center mb-10">
+      <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">Commercial Estimate</p>
+      <h2 class="section-title mb-3">Request a Commercial Cleaning Proposal</h2>
+      <p class="text-sm text-stone-500">Tell us about your facility and we'll prepare a customized cleaning proposal within 24 hours.</p>
+    </div>
+
+    <form id="commercial-form" class="card p-6 md:p-8 space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="businessName" class="block text-sm font-medium text-stone-700 mb-1.5">Business Name *</label>
+          <input type="text" id="businessName" name="businessName" required class="input-field" placeholder="Acme Corp" />
+        </div>
+        <div>
+          <label for="contactName" class="block text-sm font-medium text-stone-700 mb-1.5">Contact Name *</label>
+          <input type="text" id="contactName" name="contactName" required class="input-field" placeholder="John Doe" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="commercialEmail" class="block text-sm font-medium text-stone-700 mb-1.5">Email *</label>
+          <input type="email" id="commercialEmail" name="commercialEmail" required class="input-field" placeholder="john@acme.com" />
+        </div>
+        <div>
+          <label for="commercialPhone" class="block text-sm font-medium text-stone-700 mb-1.5">Phone *</label>
+          <input type="tel" id="commercialPhone" name="commercialPhone" required class="input-field" placeholder="(480) 555-0123" />
+        </div>
+      </div>
+
+      <div>
+        <label for="propertyAddress" class="block text-sm font-medium text-stone-700 mb-1.5">Property Address *</label>
+        <input type="text" id="propertyAddress" name="propertyAddress" required class="input-field" placeholder="123 Main St, Phoenix, AZ 85001" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="facilityType" class="block text-sm font-medium text-stone-700 mb-1.5">Facility Type *</label>
+          <select id="facilityType" name="facilityType" required class="input-field">
+            <option value="">Select type...</option>
+            {facilityTypes.map(t => <option value={t}>{t}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="commercialSqft" class="block text-sm font-medium text-stone-700 mb-1.5">Square Footage *</label>
+          <input type="number" id="commercialSqft" name="commercialSqft" min="100" max="100000" required class="input-field" placeholder="5000" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="commercialFrequency" class="block text-sm font-medium text-stone-700 mb-1.5">Desired Frequency *</label>
+          <select id="commercialFrequency" name="commercialFrequency" required class="input-field">
+            <option value="">Select...</option>
+            {frequencies.map(f => <option value={f}>{f}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="preferredHours" class="block text-sm font-medium text-stone-700 mb-1.5">Preferred Cleaning Hours</label>
+          <select id="preferredHours" name="preferredHours" class="input-field">
+            <option value="">Select...</option>
+            {hoursOptions.map(h => <option value={h}>{h}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="scope" class="block text-sm font-medium text-stone-700 mb-1.5">Scope of Work *</label>
+        <textarea id="scope" name="scope" rows="4" required class="input-field" placeholder="Describe the areas that need cleaning, specific requirements, and any special considerations..."></textarea>
+      </div>
+
+      <div>
+        <label for="additionalRequirements" class="block text-sm font-medium text-stone-700 mb-1.5">Additional Requirements</label>
+        <textarea id="additionalRequirements" name="additionalRequirements" rows="3" class="input-field" placeholder="Eco-friendly products? After-hours access? Special equipment?"></textarea>
+      </div>
+
+      <div class="pt-4">
+        <button type="submit" id="commercial-submit" class="btn-primary w-full sm:w-auto text-base px-10 py-3.5">
+          Submit Request
+        </button>
+      </div>
+
+      <div id="commercial-success" class="hidden p-4 rounded-lg bg-arcadia-50 border border-arcadia-200 text-sm text-arcadia-800">
+        ✓ Your commercial cleaning request has been submitted. We'll review and respond within 24 hours.
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('commercial-form')
+    const success = document.getElementById('commercial-success')
+    const submitBtn = document.getElementById('commercial-submit')
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault()
+      submitBtn.textContent = 'Submitting...'
+      submitBtn.disabled = true
+
+      const data = {
+        type: 'commercial',
+        businessName: document.getElementById('businessName').value,
+        contactName: document.getElementById('contactName').value,
+        email: document.getElementById('commercialEmail').value,
+        phone: document.getElementById('commercialPhone').value,
+        address: document.getElementById('propertyAddress').value,
+        facilityType: document.getElementById('facilityType').value,
+        sqft: parseInt(document.getElementById('commercialSqft').value),
+        frequency: document.getElementById('commercialFrequency').value,
+        preferredHours: document.getElementById('preferredHours').value,
+        scope: document.getElementById('scope').value,
+        additionalRequirements: document.getElementById('additionalRequirements').value,
+      }
+
+      // Store in session storage for now — Supabase integration ready
+      const existing = JSON.parse(sessionStorage.getItem('arcadia_estimates') || '[]')
+      existing.push({ ...data, id: crypto.randomUUID(), createdAt: new Date().toISOString() })
+      sessionStorage.setItem('arcadia_estimates', JSON.stringify(existing))
+
+      success.classList.remove('hidden')
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      form.reset()
+      submitBtn.textContent = 'Submit Request'
+      submitBtn.disabled = false
+    })
+  })
+</script>

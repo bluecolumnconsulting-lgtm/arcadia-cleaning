@@ -1,0 +1,61 @@
+---
+const faqs = [
+  {
+    q: 'How is your pricing determined?',
+    a: 'Pricing is based on your property size, number of rooms, cleaning type, frequency, and condition. We provide transparent upfront estimates through our online calculator — no hidden fees or surprise charges.',
+  },
+  {
+    q: 'Do I need to be home during the cleaning?',
+    a: 'Not at all. Many of our clients provide access instructions or a key. We arrive, clean, lock up, and you come home to a spotless space. Just let us know your preference during scheduling.',
+  },
+  {
+    q: 'What cleaning products do you use?',
+    a: 'We use professional-grade, effective cleaning products. If you have specific preferences or need eco-friendly products due to sensitivities, let us know and we\'ll accommodate.',
+  },
+  {
+    q: 'How do I schedule recurring service?',
+    a: 'Select your preferred frequency (weekly, biweekly, or monthly) during your quote request. We\'ll set up a recurring schedule and send reminders before each visit.',
+  },
+  {
+    q: 'What should I do to prepare for a cleaning?',
+    a: 'Nothing required — that\'s our job. If you\'d like to pick up valuables or fragile items, feel free. Otherwise, we handle everything from countertops to floors.',
+  },
+  {
+    q: 'Can I cancel or reschedule?',
+    a: 'Yes. We ask for 24 hours notice for cancellations or rescheduling. Last-minute cancellations may incur a fee. We understand things come up — just let us know.',
+  },
+  {
+    q: 'Do you offer commercial cleaning contracts?',
+    a: 'Yes. We offer flexible commercial cleaning contracts — monthly, quarterly, or annual agreements for offices, retail spaces, medical practices, and more. Contact us for a customized commercial proposal.',
+  },
+  {
+    q: 'What areas do you serve?',
+    a: 'We serve Phoenix, Scottsdale, Paradise Valley, Gilbert, Chandler, Mesa, Tempe, Queen Creek, San Tan Valley, and Apache Junction. If you\'re nearby but not listed, reach out — we may be able to help.',
+  },
+]
+---
+
+<section class="section-padding bg-warm">
+  <div class="container-wide max-w-3xl">
+    <div class="text-center mb-12">
+      <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">FAQ</p>
+      <h2 class="section-title mb-4">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="space-y-3">
+      {faqs.map((faq, i) => (
+        <details class="card group open:shadow-md transition-all cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 text-base font-medium text-arcadia-800 py-1 cursor-pointer list-none">
+            <span>{faq.q}</span>
+            <svg class="w-5 h-5 text-stone-400 shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+            </svg>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-stone-100">
+            <p class="text-sm text-stone-600 leading-relaxed">{faq.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

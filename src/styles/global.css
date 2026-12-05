@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   Arcadia Cleaning Company — Brand Styles
+   Forest Green, Warm White, Sandstone, Gold accents
+   ═══════════════════════════════════════════════════════════════ */
+
+@theme {
+  --color-arcadia-50:  #f0f7f0;
+  --color-arcadia-100: #dcecdc;
+  --color-arcadia-200: #b9d9b9;
+  --color-arcadia-300: #8cbf8c;
+  --color-arcadia-400: #5a9e5a;
+  --color-arcadia-500: #2d6b2d;
+  --color-arcadia-600: #1f4f1f;
+  --color-arcadia-700: #153915;
+  --color-arcadia-800: #0e260e;
+  --color-arcadia-900: #081408;
+
+  --color-sand-50:  #fdf8f0;
+  --color-sand-100: #f9edda;
+  --color-sand-200: #f2dbb5;
+  --color-sand-300: #e8c48a;
+  --color-sand-400: #dba85e;
+  --color-sand-500: #c98d3d;
+  --color-sand-600: #a67030;
+  --color-sand-700: #7a5325;
+  --color-sand-800: #4f3618;
+  --color-sand-900: #2a1d0e;
+
+  --color-gold-50:  #fffcf0;
+  --color-gold-100: #fef5d6;
+  --color-gold-200: #fce9a8;
+  --color-gold-300: #f9d970;
+  --color-gold-400: #f0c43d;
+  --color-gold-500: #d4a820;
+  --color-gold-600: #a88518;
+  --color-gold-700: #7c6011;
+  --color-gold-800: #503d0b;
+  --color-gold-900: #261d05;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Base typography ── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #1a1a1a;
+  background-color: #fafaf9;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ── Utility classes ── */
+.container-wide {
+  @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.section-padding {
+  @apply py-16 md:py-24;
+}
+
+.section-title {
+  @apply text-3xl md:text-4xl lg:text-5xl text-arcadia-800 leading-tight;
+}
+
+.section-subtitle {
+  @apply text-lg md:text-xl text-stone-600 max-w-2xl leading-relaxed;
+}
+
+/* ── Button styles ── */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-lg bg-arcadia-600 px-6 py-3
+         text-base font-medium text-white shadow-sm transition-all duration-200
+         hover:bg-arcadia-700 hover:shadow-md focus-visible:outline-2
+         focus-visible:outline-offset-2 focus-visible:outline-arcadia-500;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-lg border-2 border-arcadia-600
+         bg-transparent px-6 py-3 text-base font-medium text-arcadia-700
+         transition-all duration-200 hover:bg-arcadia-50 hover:border-arcadia-700
+         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcadia-500;
+}
+
+.btn-gold {
+  @apply inline-flex items-center justify-center rounded-lg bg-gold-500 px-6 py-3
+         text-base font-medium text-white shadow-sm transition-all duration-200
+         hover:bg-gold-600 hover:shadow-md focus-visible:outline-2
+         focus-visible:outline-offset-2 focus-visible:outline-gold-400;
+}
+
+/* ── Card styles ── */
+.card {
+  @apply rounded-xl bg-white p-6 shadow-sm border border-stone-100
+         transition-all duration-200 hover:shadow-md;
+}
+
+/* ── Input styles ── */
+.input-field {
+  @apply block w-full rounded-lg border border-stone-300 bg-white px-4 py-3
+         text-stone-900 placeholder:text-stone-400 shadow-sm
+         focus:border-arcadia-400 focus:ring-2 focus:ring-arcadia-100 focus:outline-none
+         transition-colors duration-150;
+}
+
+/* ── Section background variants ── */
+.bg-warm {
+  @apply bg-stone-50;
+}
+
+.bg-forest-light {
+  @apply bg-arcadia-50;
+}
+
+/* ── Gradient overlays ── */
+.gradient-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+}
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-delay-1 { animation-delay: 0.1s; }
+.animate-delay-2 { animation-delay: 0.2s; }
+.animate-delay-3 { animation-delay: 0.3s; }
+.animate-delay-4 { animation-delay: 0.4s; }

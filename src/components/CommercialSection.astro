@@ -1,0 +1,45 @@
+---
+const targets = [
+  'Office Buildings', 'Retail Establishments', 'Property Managers',
+  'Apartment Communities', 'General Contractors', 'Commercial Facilities',
+  'Medical & Dental Practices', 'Restaurants & Cafes',
+]
+---
+
+<section class="section-padding bg-warm">
+  <div class="container-wide">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-16">
+      <div class="order-2 lg:order-1 rounded-xl overflow-hidden shadow-lg bg-stone-100 h-80 lg:h-96 flex items-center justify-center">
+        <div class="text-center p-8">
+          <div class="w-16 h-16 rounded-full bg-arcadia-100 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-arcadia-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+            </svg>
+          </div>
+          <p class="text-stone-400 text-sm">Commercial photography coming soon</p>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2">
+        <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">Commercial Cleaning</p>
+        <h2 class="section-title mb-6">A Clean Business Is a Successful Business</h2>
+        <p class="text-stone-600 leading-relaxed mb-6">
+          First impressions matter. We provide professional commercial cleaning services that keep your workplace healthy, productive, and presentable — before your clients and employees arrive.
+        </p>
+        <div class="grid grid-cols-2 gap-3 mb-8">
+          {targets.map(t => (
+            <div class="flex items-center gap-2 text-sm text-stone-700">
+              <svg class="w-4 h-4 text-arcadia-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+              </svg>
+              {t}
+            </div>
+          ))}
+        </div>
+        <div class="flex gap-4">
+          <a href="/quote?type=commercial" class="btn-primary">Request Commercial Estimate</a>
+          <a href="/commercial" class="btn-secondary">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

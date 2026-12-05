@@ -1,0 +1,33 @@
+---
+const areas = [
+  { name: 'Phoenix', desc: 'The heart of the Valley — from Arcadia to North Phoenix, we cover it all.' },
+  { name: 'Scottsdale', desc: 'From Old Town to North Scottsdale — keeping homes and businesses spotless.' },
+  { name: 'Paradise Valley', desc: 'Exclusive residential cleaning for Paradise Valley estates.' },
+  { name: 'Gilbert', desc: 'Family homes and commercial properties across Gilbert.' },
+  { name: 'Chandler', desc: 'Homes and tech-company offices throughout Chandler.' },
+  { name: 'Mesa', desc: 'From historic downtown to east Mesa — residential and commercial.' },
+  { name: 'Tempe', desc: 'Homes, apartments, and businesses near ASU and downtown Tempe.' },
+  { name: 'Queen Creek', desc: 'Growing community — new construction and established homes.' },
+  { name: 'San Tan Valley', desc: 'Professional cleaning for San Tan Valley residents.' },
+  { name: 'Apache Junction', desc: 'Serving Apache Junction and the surrounding area.' },
+]
+---
+
+<section class="section-padding bg-white" id="service-areas">
+  <div class="container-wide">
+    <div class="text-center mb-14">
+      <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">Service Areas</p>
+      <h2 class="section-title mb-4">Serving the Phoenix Valley</h2>
+      <p class="section-subtitle mx-auto">From North Phoenix to Queen Creek, we bring professional cleaning to communities across the Valley.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {areas.map(area => (
+        <div class="card">
+          <h3 class="text-base font-serif font-semibold text-arcadia-800 mb-1">{area.name}</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">{area.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Nav from '../components/Nav.astro'
+import Footer from '../components/Footer.astro'
+
+const cities = [
+  { id: 'phoenix', name: 'Phoenix', headline: 'Phoenix Cleaning Services', desc: 'From Arcadia to North Phoenix, we provide professional residential and commercial cleaning across the Valley\'s largest city. Whether you need weekly housekeeping for a downtown condo or commercial cleaning for a midtown office, we cover it all.', pop: '1.6M+' },
+  { id: 'scottsdale', name: 'Scottsdale', headline: 'Scottsdale Cleaning Services', desc: 'From Old Town to North Scottsdale, we keep homes and businesses spotless. Scottsdale properties demand a higher standard of clean — and that\'s exactly what we deliver.', pop: '240K+' },
+  { id: 'paradise-valley', name: 'Paradise Valley', headline: 'Paradise Valley Cleaning Services', desc: 'Exclusive residential cleaning for Paradise Valley estates. We understand the privacy and quality expectations of this community and treat every property accordingly.', pop: '12K+' },
+  { id: 'gilbert', name: 'Gilbert', headline: 'Gilbert Cleaning Services', desc: 'Family homes and commercial properties across Gilbert. We serve this growing community with the same reliability and attention to detail we bring to every job.', pop: '270K+' },
+  { id: 'chandler', name: 'Chandler', headline: 'Chandler Cleaning Services', desc: 'Homes and tech-company offices throughout Chandler. From suburban family homes to corporate facilities — we handle it all.', pop: '280K+' },
+  { id: 'mesa', name: 'Mesa', headline: 'Mesa Cleaning Services', desc: 'From historic downtown to east Mesa — residential and commercial cleaning for Arizona\'s third-largest city. We cover every neighborhood.', pop: '510K+' },
+  { id: 'tempe', name: 'Tempe', headline: 'Tempe Cleaning Services', desc: 'Homes, apartments, and businesses near ASU and downtown Tempe. We specialize in keeping busy professionals and student-adjacent properties clean.', pop: '180K+' },
+  { id: 'queen-creek', name: 'Queen Creek', headline: 'Queen Creek Cleaning Services', desc: 'Growing community — new construction and established homes. We provide move-in ready cleaning for new builds and ongoing service for existing homes.', pop: '60K+' },
+  { id: 'san-tan-valley', name: 'San Tan Valley', headline: 'San Tan Valley Cleaning Services', desc: 'Professional cleaning for San Tan Valley residents. We bring the same quality and reliability to this growing community.', pop: '100K+' },
+  { id: 'apache-junction', name: 'Apache Junction', headline: 'Apache Junction Cleaning Services', desc: 'Serving Apache Junction and the surrounding area. From foothills properties to established neighborhoods — we clean it all.', pop: '40K+' },
+]
+---
+
+<Layout title="Service Areas" description="Arcadia Cleaning Company serves Phoenix, Scottsdale, Paradise Valley, Gilbert, Chandler, Mesa, Tempe, Queen Creek, San Tan Valley, and Apache Junction." canonical="https://arcadiacleanpros.com/service-areas/">
+<Nav />
+<main>
+  <section class="pt-28 pb-16 md:pt-36 md:pb-20 bg-warm">
+    <div class="container-wide">
+      <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">Service Areas</p>
+      <h1 class="section-title mb-6">Where We Clean</h1>
+      <p class="text-stone-600 text-lg leading-relaxed max-w-2xl">We provide professional cleaning services across the Phoenix Valley. Click a city to learn more about our services in your area.</p>
+    </div>
+  </section>
+
+  <section class="section-padding bg-white">
+    <div class="container-wide">
+      <div class="space-y-12">
+        {cities.map(city => (
+          <div id={city.id} class="scroll-mt-24 card p-6 md:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
+              <div>
+                <h2 class="text-xl md:text-2xl font-serif font-semibold text-arcadia-800">{city.headline}</h2>
+                <p class="text-xs text-stone-400">Population: {city.pop}</p>
+              </div>
+              <a href="/quote" class="btn-primary text-sm px-5 py-2.5 shrink-0">Get a Quote in {city.name}</a>
+            </div>
+            <p class="text-stone-600 leading-relaxed">{city.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding bg-warm">
+    <div class="container-wide text-center">
+      <h2 class="text-2xl md:text-3xl font-serif font-semibold text-arcadia-800 mb-4">Don't See Your Area?</h2>
+      <p class="text-stone-600 max-w-lg mx-auto mb-8">We're expanding. If you're nearby but not listed, reach out — we may be able to help.</p>
+      <a href="/quote" class="btn-primary text-base px-8 py-3.5">Contact Us</a>
+    </div>
+  </section>
+</main>
+<Footer />
+</Layout>

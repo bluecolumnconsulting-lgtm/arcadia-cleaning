@@ -1,0 +1,131 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Nav from '../components/Nav.astro'
+import QuoteCalculator from '../components/QuoteCalculator.astro'
+import Footer from '../components/Footer.astro'
+---
+
+<Layout title="Residential Cleaning" description="Professional residential cleaning services in the Phoenix Valley — standard, deep, move-in/out, recurring housekeeping, and property management turnovers." canonical="https://arcadiacleanpros.com/residential/">
+<Nav />
+<main>
+  <!-- Header -->
+  <section class="pt-28 pb-16 md:pt-36 md:pb-20 bg-warm">
+    <div class="container-wide">
+      <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">Residential Cleaning</p>
+      <h1 class="section-title mb-6">Home Cleaning Services</h1>
+      <p class="text-stone-600 text-lg leading-relaxed max-w-2xl">Every home is different — your cleaning plan should be too. Choose the service that fits your needs, or let us build a custom plan.</p>
+    </div>
+  </section>
+
+  <!-- Services detail -->
+  <section class="section-padding bg-white">
+    <div class="container-wide">
+      <div class="space-y-16">
+        <!-- Standard -->
+        <div id="standard" class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center scroll-mt-24">
+          <div class="rounded-xl overflow-hidden shadow-sm bg-stone-100 h-72 flex items-center justify-center order-2 lg:order-1">
+            <div class="text-center p-8">
+              <svg class="w-12 h-12 text-stone-300 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" /></svg>
+              <p class="text-stone-400 text-sm">Photo coming soon</p>
+            </div>
+          </div>
+          <div class="order-1 lg:order-2">
+            <h2 class="text-2xl md:text-3xl font-serif font-semibold text-arcadia-800 mb-4">Standard House Cleaning</h2>
+            <p class="text-stone-600 leading-relaxed mb-6">Regular maintenance cleaning for homes that need a consistent, professional touch. We dust, vacuum, mop, wipe surfaces, and leave every room fresh.</p>
+            <ul class="space-y-2 mb-6">
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Dusting all surfaces and fixtures</li>
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Vacuuming and mopping all floors</li>
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Kitchen and bathroom surface cleaning</li>
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Trash removal and mirror cleaning</li>
+            </ul>
+            <a href="/quote" class="btn-primary">Get a Free Quote</a>
+          </div>
+        </div>
+
+        <!-- Deep -->
+        <div id="deep" class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center scroll-mt-24">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-serif font-semibold text-arcadia-800 mb-4">Deep Cleaning</h2>
+            <p class="text-stone-600 leading-relaxed mb-6">When your home needs more than a surface clean — we go deep. Inside cabinets, behind appliances, baseboards, window tracks, and every corner that gets overlooked.</p>
+            <ul class="space-y-2 mb-6">
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Interior cabinets, drawers, and shelves</li>
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Baseboards, door frames, and window sills</li>
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Behind and under appliances</li>
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Light fixtures, ceiling fans, and vents</li>
+            </ul>
+            <a href="/quote" class="btn-primary">Get a Free Quote</a>
+          </div>
+          <div class="rounded-xl overflow-hidden shadow-sm bg-stone-100 h-72 flex items-center justify-center">
+            <div class="text-center p-8">
+              <p class="text-stone-400 text-sm">Photo coming soon</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Move In/Out -->
+        <div id="move" class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center scroll-mt-24">
+          <div class="rounded-xl overflow-hidden shadow-sm bg-stone-100 h-72 flex items-center justify-center order-2 lg:order-1">
+            <div class="text-center p-8">
+              <p class="text-stone-400 text-sm">Photo coming soon</p>
+            </div>
+          </div>
+          <div class="order-1 lg:order-2">
+            <h2 class="text-2xl md:text-3xl font-serif font-semibold text-arcadia-800 mb-4">Move-In & Move-Out Cleaning</h2>
+            <p class="text-stone-600 leading-relaxed mb-6">Moving is stressful — your cleaning shouldn't be. We specialize in empty-home cleaning so you can focus on the move while we make sure the space is spotless for the next chapter.</p>
+            <ul class="space-y-2 mb-6">
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Full deep clean of every room</li>
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Interior appliance cleaning</li>
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Window and track cleaning</li>
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Flexible scheduling around closing dates</li>
+            </ul>
+            <a href="/quote" class="btn-primary">Get a Free Quote</a>
+          </div>
+        </div>
+
+        <!-- Recurring -->
+        <div id="recurring" class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center scroll-mt-24">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-serif font-semibold text-arcadia-800 mb-4">Recurring Housekeeping</h2>
+            <p class="text-stone-600 leading-relaxed mb-6">Consistency matters. Weekly, biweekly, or monthly visits keep your home consistently clean without the hassle of re-booking each time. We arrive on schedule, clean thoroughly, and you enjoy the results.</p>
+            <div class="grid grid-cols-2 gap-3 mb-6">
+              <div class="p-3 rounded-lg bg-arcadia-50 text-center"><span class="block text-sm font-semibold text-arcadia-700">Weekly</span><span class="text-xs text-stone-500">15% off</span></div>
+              <div class="p-3 rounded-lg bg-arcadia-50 text-center"><span class="block text-sm font-semibold text-arcadia-700">Biweekly</span><span class="text-xs text-stone-500">10% off</span></div>
+              <div class="p-3 rounded-lg bg-arcadia-50 text-center"><span class="block text-sm font-semibold text-arcadia-700">Monthly</span><span class="text-xs text-stone-500">5% off</span></div>
+              <div class="p-3 rounded-lg bg-arcadia-50 text-center"><span class="block text-sm font-semibold text-arcadia-700">One-Time</span><span class="text-xs text-stone-500">Standard rate</span></div>
+            </div>
+            <a href="/quote" class="btn-primary">Get a Free Quote</a>
+          </div>
+          <div class="rounded-xl overflow-hidden shadow-sm bg-stone-100 h-72 flex items-center justify-center">
+            <div class="text-center p-8">
+              <p class="text-stone-400 text-sm">Photo coming soon</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Property Management -->
+        <div id="property" class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center scroll-mt-24">
+          <div class="rounded-xl overflow-hidden shadow-sm bg-stone-100 h-72 flex items-center justify-center order-2 lg:order-1">
+            <div class="text-center p-8">
+              <p class="text-stone-400 text-sm">Photo coming soon</p>
+            </div>
+          </div>
+          <div class="order-1 lg:order-2">
+            <h2 class="text-2xl md:text-3xl font-serif font-semibold text-arcadia-800 mb-4">Property Management & Turnovers</h2>
+            <p class="text-stone-600 leading-relaxed mb-6">Rental turnovers are time-sensitive. We coordinate with property managers to clean between tenants quickly and thoroughly — move-out deep clean and staging prep in one efficient visit.</p>
+            <ul class="space-y-2 mb-6">
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Between-tenant deep cleaning</li>
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Fast turnaround (24-48 hr scheduling)</li>
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Bulk property discounts available</li>
+              <li class="flex items-start gap-2 text-sm text-stone-600"><svg class="w-4 h-4 text-arcadia-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Online portal for scheduling & invoicing</li>
+            </ul>
+            <a href="/quote" class="btn-primary">Get a Free Quote</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <QuoteCalculator />
+</main>
+<Footer />
+</Layout>

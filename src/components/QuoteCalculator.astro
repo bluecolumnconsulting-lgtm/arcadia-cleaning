@@ -1,0 +1,188 @@
+---
+import { PRICING, calculateResidentialEstimate } from '../config/pricing'
+---
+
+<section class="section-padding bg-warm">
+  <div class="container-wide max-w-4xl">
+    <div class="text-center mb-10">
+      <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">Free Estimate</p>
+      <h2 class="section-title mb-3">Residential Quote Calculator</h2>
+      <p class="text-sm text-stone-500">Fill in your details below for an instant estimate. Final pricing confirmed when we review your specific needs.</p>
+    </div>
+
+    <div class="card p-6 md:p-8 lg:p-10">
+      <form id="quote-form" class="space-y-6">
+        <!-- ZIP Code -->
+        <div>
+          <label for="zip" class="block text-sm font-medium text-stone-700 mb-1.5">ZIP Code</label>
+          <input type="text" id="zip" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required
+                 class="input-field max-w-48" placeholder="85201" />
+        </div>
+
+        <!-- Square Footage -->
+        <div>
+          <label for="sqft" class="block text-sm font-medium text-stone-700 mb-1.5">Property Square Footage</label>
+          <input type="number" id="sqft" name="sqft" min="300" max="15000" required
+                 class="input-field max-w-48" placeholder="2000" />
+        </div>
+
+        <!-- Bedrooms & Bathrooms -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bedrooms" class="block text-sm font-medium text-stone-700 mb-1.5">Bedrooms</label>
+            <select id="bedrooms" name="bedrooms" class="input-field">
+              {[1,2,3,4,5,6].map(n => <option value={n}>{n}</option>)}
+            </select>
+          </div>
+          <div>
+            <label for="bathrooms" class="block text-sm font-medium text-stone-700 mb-1.5">Bathrooms</label>
+            <select id="bathrooms" name="bathrooms" class="input-field">
+              {[1,2,3,4,5].map(n => <option value={n}>{n}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <!-- Cleaning Type -->
+        <div>
+          <label for="cleaningType" class="block text-sm font-medium text-stone-700 mb-1.5">Cleaning Type</label>
+          <select id="cleaningType" name="cleaningType" class="input-field">
+            {Object.entries(PRICING.tiers).filter(([k]) => k !== 'commercial' && k !== 'postConstruction').map(([k, v]) => (
+              <option value={k}>{v.label}</option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Frequency -->
+        <div>
+          <label for="frequency" class="block text-sm font-medium text-stone-700 mb-1.5">Frequency</label>
+          <select id="frequency" name="frequency" class="input-field">
+            {Object.entries(PRICING.frequencyDiscounts).map(([k, v]) => (
+              <option value={k}>{k.charAt(0).toUpperCase() + k.slice(1).replace('-', ' ')}{v > 0 ? ` (${v}% off)` : ''}</option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Condition -->
+        <div>
+          <label for="condition" class="block text-sm font-medium text-stone-700 mb-1.5">Property Condition</label>
+          <select id="condition" name="condition" class="input-field">
+            {Object.entries(PRICING.conditionMultipliers).map(([k, v]) => (
+              <option value={k}>{k.replace('-', ' ').replace(/\b\w/g, c => c.toUpperCase())}</option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Add-Ons -->
+        <fieldset>
+          <legend class="block text-sm font-medium text-stone-700 mb-3">Optional Add-Ons</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {PRICING.addOns.map(addon => (
+              <label class="flex items-center gap-3 p-3 rounded-lg border border-stone-200 hover:border-arcadia-200 cursor-pointer transition-colors">
+                <input type="checkbox" value={addon.id} class="w-4 h-4 text-arcadia-600 border-stone-300 rounded focus:ring-arcadia-500" />
+                <div>
+                  <span class="text-sm text-stone-700">{addon.label}</span>
+                  <span class="text-xs text-stone-400 ml-2">+${addon.price}</span>
+                </div>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- Preferred Date -->
+        <div>
+          <label for="date" class="block text-sm font-medium text-stone-700 mb-1.5">Preferred Appointment Date</label>
+          <input type="date" id="date" name="date" class="input-field max-w-56" />
+        </div>
+
+        <!-- Contact Info -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="name" class="block text-sm font-medium text-stone-700 mb-1.5">Full Name</label>
+            <input type="text" id="name" name="name" required class="input-field" placeholder="Jane Smith" />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-stone-700 mb-1.5">Email</label>
+            <input type="email" id="email" name="email" required class="input-field" placeholder="jane@example.com" />
+          </div>
+        </div>
+        <div>
+          <label for="phone" class="block text-sm font-medium text-stone-700 mb-1.5">Phone</label>
+          <input type="tel" id="phone" name="phone" required class="input-field max-w-56" placeholder="(480) 555-0123" />
+        </div>
+
+        <!-- Submit -->
+        <div class="pt-4">
+          <button type="submit" id="quote-submit" class="btn-primary w-full sm:w-auto text-base px-10 py-3.5">
+            Calculate My Estimate
+          </button>
+        </div>
+      </form>
+
+      <!-- Result -->
+      <div id="quote-result" class="hidden mt-8 p-6 rounded-xl bg-arcadia-50 border border-arcadia-200">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-serif font-semibold text-arcadia-800">Your Estimate</h3>
+          <span class="text-xs text-arcadia-600 bg-arcadia-100 px-3 py-1 rounded-full">Preliminary</span>
+        </div>
+        <div class="space-y-2 mb-4">
+          <div class="flex justify-between text-sm text-stone-600">
+            <span>Base price</span>
+            <span id="result-subtotal">$0</span>
+          </div>
+          <div class="flex justify-between text-sm text-stone-600">
+            <span>Frequency discount</span>
+            <span id="result-discount" class="text-green-600">-$0</span>
+          </div>
+          <div class="flex justify-between text-sm text-stone-600">
+            <span>Add-ons</span>
+            <span id="result-addons">$0</span>
+          </div>
+          <div class="border-t border-arcadia-200 pt-2 flex justify-between font-semibold text-arcadia-800">
+            <span>Estimated Total</span>
+            <span id="result-total" class="text-xl font-serif">$0</span>
+          </div>
+        </div>
+        <p class="text-xs text-stone-500 mb-4">This is a preliminary estimate. Final pricing will be confirmed after reviewing your specific needs and property details.</p>
+        <p class="text-xs text-stone-500">We'll reach out within 24 hours to confirm availability and finalize your appointment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('quote-form')
+    const result = document.getElementById('quote-result')
+    const elSubtotal = document.getElementById('result-subtotal')
+    const elDiscount = document.getElementById('result-discount')
+    const elAddons = document.getElementById('result-addons')
+    const elTotal = document.getElementById('result-total')
+    const submitBtn = document.getElementById('quote-submit')
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault()
+
+      const sqft = parseInt(document.getElementById('sqft').value)
+      const bedrooms = parseInt(document.getElementById('bedrooms').value)
+      const bathrooms = parseInt(document.getElementById('bathrooms').value)
+      const cleaningType = document.getElementById('cleaningType').value
+      const frequency = document.getElementById('frequency').value
+      const condition = document.getElementById('condition').value
+      const addOnIds = Array.from(document.querySelectorAll('input[type=checkbox]:checked')).map(cb => cb.value)
+
+      if (!sqft || sqft < 300) return
+
+      const estimate = calculateResidentialEstimate({ sqft, bedrooms, bathrooms, cleaningType, frequency, condition, addOnIds })
+
+      elSubtotal.textContent = `$${estimate.subtotal}`
+      elDiscount.textContent = `-$${estimate.discount}`
+      elAddons.textContent = `$${estimate.addOnsTotal}`
+      elTotal.textContent = `$${estimate.total}`
+      result.classList.remove('hidden')
+      result.scrollIntoView({ behavior: 'smooth', block: 'center' })
+
+      submitBtn.textContent = 'Estimate Calculated ✓'
+      setTimeout(() => { submitBtn.textContent = 'Calculate My Estimate' }, 3000)
+    })
+  })
+</script>
