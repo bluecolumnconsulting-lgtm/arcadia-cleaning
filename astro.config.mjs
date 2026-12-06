@@ -14,7 +14,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  site: 'https://bluecolumnconsulting-lgtm.github.io',
-  base: '/arcadia-cleaning',
+  site: 'https://arcadiacleanpros.com',
   trailingSlash: 'always',
 });
