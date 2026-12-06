@@ -2,20 +2,20 @@
 
 /* ═══════════════════════════════════════════════════════════════
    Arcadia Cleaning Company — Brand Styles
-   Forest Green, Warm White, Sandstone, Gold accents
+   Navy Blue, Ice Blue, Warm White, Gold accents
    ═══════════════════════════════════════════════════════════════ */
 
 @theme {
-  --color-arcadia-50:  #f0f7f0;
-  --color-arcadia-100: #dcecdc;
-  --color-arcadia-200: #b9d9b9;
-  --color-arcadia-300: #8cbf8c;
-  --color-arcadia-400: #5a9e5a;
-  --color-arcadia-500: #2d6b2d;
-  --color-arcadia-600: #1f4f1f;
-  --color-arcadia-700: #153915;
-  --color-arcadia-800: #0e260e;
-  --color-arcadia-900: #081408;
+  --color-arcadia-50:  #eff6ff;
+  --color-arcadia-100: #dbeafe;
+  --color-arcadia-200: #bfdbfe;
+  --color-arcadia-300: #93c5fd;
+  --color-arcadia-400: #60a5fa;
+  --color-arcadia-500: #3b82f6;
+  --color-arcadia-600: #2563eb;
+  --color-arcadia-700: #1d4ed8;
+  --color-arcadia-800: #1e40af;
+  --color-arcadia-900: #1e3a8a;
 
   --color-sand-50:  #fdf8f0;
   --color-sand-100: #f9edda;
