@@ -49,7 +49,7 @@ const services = [
     description: 'Rental turnover cleaning between tenants — move-out and re-staging prep combined in one visit.',
     href: '/residential#property',
     gradient: 'from-arcadia-600 to-sand-600',
-    icon: null,
+    icon: '/images/icons/icon-property.png',
   },
 ]
 ---
@@ -65,7 +65,7 @@ const services = [
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
       {services.map(s => (
         <a href={basePath + s.href} class="card group relative overflow-hidden">
-          <div class={`w-12 h-12 rounded-lg bg-gradient-to-br ${s.gradient} flex items-center justify-center mb-5 text-white overflow-hidden`}>
+          <div class={`w-16 h-16 rounded-xl bg-gradient-to-br ${s.gradient} flex items-center justify-center mb-5 text-white overflow-hidden`}>
             {s.icon ? (
               <img src={s.icon} alt="" class="w-full h-full object-cover" />
             ) : (
