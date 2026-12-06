@@ -1,6 +1,8 @@
 ---
 import livingImage from '../images/residential-living.jpg'
 
+const basePath = '/arcadia-cleaning'
+
 const options = [
   { label: 'Weekly', desc: 'Consistent weekly visits for homes that need constant attention.' },
   { label: 'Biweekly', desc: 'Our most popular plan — professional cleaning every two weeks.' },
@@ -29,8 +31,8 @@ const options = [
           ))}
         </ul>
         <div class="mt-8 flex gap-4">
-          <a href="/quote" class="btn-primary">Get a Free Quote</a>
-          <a href="/residential" class="btn-secondary">View All Services</a>
+          <a href={basePath + '/quote'} class="btn-primary">Get a Free Quote</a>
+          <a href={basePath + '/residential'} class="btn-secondary">View All Services</a>
         </div>
       </div>
       <div class="rounded-xl overflow-hidden shadow-lg h-80 lg:h-96">

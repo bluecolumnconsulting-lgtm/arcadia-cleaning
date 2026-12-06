@@ -3,28 +3,30 @@ import heroImage from '../images/hero-tub.jpg'
 ---
 
 <section class="relative min-h-[85vh] flex items-center overflow-hidden bg-arcadia-900 pt-16 md:pt-20">
-  <!-- Background image -->
+  <!-- Background image - full bleed, no overlay -->
   <div class="absolute inset-0">
-    <div class="absolute inset-0 bg-gradient-to-r from-arcadia-900/85 via-arcadia-900/60 to-transparent z-10"></div>
     <img src={heroImage.src} alt="Modern bathroom with freestanding bathtub" class="w-full h-full object-cover" />
   </div>
 
+  <!-- Subtle dark gradient at the bottom only, for text readability -->
+  <div class="absolute inset-0 bg-gradient-to-t from-arcadia-900/70 via-transparent to-transparent z-10"></div>
+
   <div class="container-wide relative z-20 py-20 md:py-32">
     <div class="max-w-2xl">
-      <p class="inline-block text-gold-300 text-sm font-medium tracking-widest uppercase mb-4 bg-black/20 px-4 py-1.5 rounded-full">
+      <p class="inline-block text-white/90 text-sm font-medium tracking-widest uppercase mb-4 bg-arcadia-800/60 px-4 py-1.5 rounded-full backdrop-blur-sm">
         Locally Owned &bull; Phoenix Valley
       </p>
       <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-serif font-bold leading-tight mb-6">
         A Higher Standard<br />of Clean.
       </h1>
-      <p class="text-lg md:text-xl text-stone-200 leading-relaxed max-w-xl mb-10">
+      <p class="text-lg md:text-xl text-white/90 leading-relaxed max-w-xl mb-10">
         Professional residential and commercial cleaning across the Phoenix Valley. Exceptional attention to detail, dependable service and more time for what matters.
       </p>
       <div class="flex flex-col sm:flex-row gap-4">
-        <a href="/quote" class="btn-primary text-base px-8 py-3.5 bg-gold-500 hover:bg-gold-600 text-arcadia-900 font-semibold">
+        <a href="/arcadia-cleaning/quote" class="btn-primary text-base px-8 py-3.5 bg-gold-500 hover:bg-gold-600 text-arcadia-900 font-semibold">
           Get a Free Quote
         </a>
-        <a href="#services" class="btn-secondary border-white/40 text-white hover:bg-white/10 hover:border-white/60 text-base px-8 py-3.5">
+        <a href="/arcadia-cleaning/#services" class="btn-secondary border-white/40 text-white hover:bg-white/10 hover:border-white/60 text-base px-8 py-3.5">
           Explore Our Services
         </a>
       </div>

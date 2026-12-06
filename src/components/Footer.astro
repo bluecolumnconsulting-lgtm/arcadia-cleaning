@@ -1,4 +1,5 @@
 ---
+const basePath = '/arcadia-cleaning'
 const serviceAreas = ['Phoenix', 'Scottsdale', 'Paradise Valley', 'Gilbert', 'Chandler', 'Mesa', 'Tempe', 'Queen Creek', 'San Tan Valley', 'Apache Junction']
 const services = ['Standard House Cleaning', 'Deep Cleaning', 'Recurring Housekeeping', 'Move-In & Move-Out', 'Commercial & Office', 'Post-Construction', 'Property Management']
 ---
@@ -35,7 +36,7 @@ const services = ['Standard House Cleaning', 'Deep Cleaning', 'Recurring Houseke
         <ul class="space-y-2.5">
           {services.map(s => (
             <li>
-              <a href="/residential" class="text-sm text-stone-400 hover:text-white transition-colors">{s}</a>
+              <a href={basePath + '/residential'} class="text-sm text-stone-400 hover:text-white transition-colors">{s}</a>
             </li>
           ))}
         </ul>
@@ -47,7 +48,7 @@ const services = ['Standard House Cleaning', 'Deep Cleaning', 'Recurring Houseke
         <ul class="space-y-2.5">
           {serviceAreas.slice(0, 8).map(area => (
             <li>
-              <a href={`/service-areas#${area.toLowerCase().replace(/\s+/g, '-')}`} class="text-sm text-stone-400 hover:text-white transition-colors">{area}</a>
+              <a href={basePath + '/service-areas#' + area.toLowerCase().replace(/\s+/g, '-')} class="text-sm text-stone-400 hover:text-white transition-colors">{area}</a>
             </li>
           ))}
         </ul>
@@ -68,7 +69,7 @@ const services = ['Standard House Cleaning', 'Deep Cleaning', 'Recurring Houseke
           </li>
         </ul>
         <div class="mt-6">
-          <a href="/quote" class="btn-primary text-sm px-5 py-2.5">Get a Free Quote</a>
+          <a href={basePath + '/quote'} class="btn-primary text-sm px-5 py-2.5">Get a Free Quote</a>
         </div>
       </div>
 
@@ -78,8 +79,8 @@ const services = ['Standard House Cleaning', 'Deep Cleaning', 'Recurring Houseke
     <div class="mt-12 pt-8 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
       <p>&copy; {new Date().getFullYear()} Arcadia Cleaning Company. All rights reserved.</p>
       <div class="flex gap-6">
-        <a href="/privacy" class="hover:text-stone-300 transition-colors">Privacy Policy</a>
-        <a href="/terms" class="hover:text-stone-300 transition-colors">Terms of Service</a>
+        <a href={basePath + '/privacy'} class="hover:text-stone-300 transition-colors">Privacy Policy</a>
+        <a href={basePath + '/terms'} class="hover:text-stone-300 transition-colors">Terms of Service</a>
       </div>
     </div>
   </div>

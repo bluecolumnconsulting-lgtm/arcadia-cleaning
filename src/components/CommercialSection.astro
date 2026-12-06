@@ -1,6 +1,8 @@
 ---
 import bathroomImage from '../images/residential-bathroom-wide.jpg'
 
+const basePath = '/arcadia-cleaning'
+
 const targets = [
   'Office Buildings', 'Retail Establishments', 'Property Managers',
   'Apartment Communities', 'General Contractors', 'Commercial Facilities',
@@ -31,8 +33,8 @@ const targets = [
           ))}
         </div>
         <div class="flex gap-4">
-          <a href="/quote?type=commercial" class="btn-primary">Request Commercial Estimate</a>
-          <a href="/commercial" class="btn-secondary">Learn More</a>
+          <a href={basePath + '/quote?type=commercial'} class="btn-primary">Request Commercial Estimate</a>
+          <a href={basePath + '/commercial'} class="btn-secondary">Learn More</a>
         </div>
       </div>
     </div>

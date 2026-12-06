@@ -1,4 +1,5 @@
 ---
+const basePath = '/arcadia-cleaning'
 const steps = [
   { number: '01', title: 'Tell us about your space.', description: 'Share a few details about your home or business — size, services needed, and your preferred schedule.' },
   { number: '02', title: 'Receive your estimate.', description: 'We\'ll provide a clear, upfront estimate with no hidden fees. Transparent pricing, every time.' },
@@ -28,7 +29,7 @@ const steps = [
     </div>
 
     <div class="text-center mt-12">
-      <a href="/quote" class="btn-primary text-base px-8 py-3.5">
+      <a href={basePath + '/quote'} class="btn-primary text-base px-8 py-3.5">
         Get Your Free Estimate
       </a>
     </div>

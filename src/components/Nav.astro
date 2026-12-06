@@ -1,12 +1,11 @@
 ---
-import { useState } from 'preact/hooks'
-import { useRef } from 'preact/hooks'
+const basePath = '/arcadia-cleaning'
 ---
 
 <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-stone-100 shadow-sm">
   <div class="container-wide flex items-center justify-between h-16 md:h-20">
     <!-- Logo -->
-    <a href="/" class="flex items-center gap-2 group" aria-label="Arcadia Cleaning Company home">
+    <a href={basePath + '/'} class="flex items-center gap-2 group" aria-label="Arcadia Cleaning Company home">
       <div class="w-10 h-10 rounded-lg bg-arcadia-600 flex items-center justify-center text-white font-bold text-lg font-serif">
         A
       </div>
@@ -18,13 +17,13 @@ import { useRef } from 'preact/hooks'
 
     <!-- Desktop Nav -->
     <div class="hidden lg:flex items-center gap-8">
-      <a href="/" class="text-sm font-medium text-arcadia-700 hover:text-arcadia-500 transition-colors">Home</a>
-      <a href="/residential" class="text-sm font-medium text-stone-600 hover:text-arcadia-500 transition-colors">Residential</a>
-      <a href="/commercial" class="text-sm font-medium text-stone-600 hover:text-arcadia-500 transition-colors">Commercial</a>
-      <a href="/post-construction" class="text-sm font-medium text-stone-600 hover:text-arcadia-500 transition-colors">Post-Construction</a>
-      <a href="/about" class="text-sm font-medium text-stone-600 hover:text-arcadia-500 transition-colors">About</a>
-      <a href="/service-areas" class="text-sm font-medium text-stone-600 hover:text-arcadia-500 transition-colors">Service Areas</a>
-      <a href="/quote" class="btn-primary text-sm px-5 py-2.5">Get a Free Quote</a>
+      <a href={basePath + '/'} class="text-sm font-medium text-arcadia-700 hover:text-arcadia-500 transition-colors">Home</a>
+      <a href={basePath + '/residential'} class="text-sm font-medium text-stone-600 hover:text-arcadia-500 transition-colors">Residential</a>
+      <a href={basePath + '/commercial'} class="text-sm font-medium text-stone-600 hover:text-arcadia-500 transition-colors">Commercial</a>
+      <a href={basePath + '/post-construction'} class="text-sm font-medium text-stone-600 hover:text-arcadia-500 transition-colors">Post-Construction</a>
+      <a href={basePath + '/about'} class="text-sm font-medium text-stone-600 hover:text-arcadia-500 transition-colors">About</a>
+      <a href={basePath + '/service-areas'} class="text-sm font-medium text-stone-600 hover:text-arcadia-500 transition-colors">Service Areas</a>
+      <a href={basePath + '/quote'} class="btn-primary text-sm px-5 py-2.5">Get a Free Quote</a>
     </div>
 
     <!-- Mobile menu button -->
@@ -43,13 +42,13 @@ import { useRef } from 'preact/hooks'
   <!-- Mobile Menu -->
   <div id="mobile-menu" class="hidden lg:hidden border-t border-stone-100 bg-white">
     <div class="container-wide py-4 space-y-1">
-      <a href="/" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-arcadia-700 hover:bg-arcadia-50 transition-colors">Home</a>
-      <a href="/residential" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-600 hover:bg-arcadia-50 transition-colors">Residential Cleaning</a>
-      <a href="/commercial" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-600 hover:bg-arcadia-50 transition-colors">Commercial Cleaning</a>
-      <a href="/post-construction" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-600 hover:bg-arcadia-50 transition-colors">Post-Construction Cleaning</a>
-      <a href="/about" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-600 hover:bg-arcadia-50 transition-colors">About Us</a>
-      <a href="/service-areas" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-600 hover:bg-arcadia-50 transition-colors">Service Areas</a>
-      <a href="/quote" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-white bg-arcadia-600 hover:bg-arcadia-700 transition-colors text-center mt-2">Get a Free Quote</a>
+      <a href={basePath + '/'} class="block px-3 py-2.5 rounded-lg text-sm font-medium text-arcadia-700 hover:bg-arcadia-50 transition-colors">Home</a>
+      <a href={basePath + '/residential'} class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-600 hover:bg-arcadia-50 transition-colors">Residential Cleaning</a>
+      <a href={basePath + '/commercial'} class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-600 hover:bg-arcadia-50 transition-colors">Commercial Cleaning</a>
+      <a href={basePath + '/post-construction'} class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-600 hover:bg-arcadia-50 transition-colors">Post-Construction Cleaning</a>
+      <a href={basePath + '/about'} class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-600 hover:bg-arcadia-50 transition-colors">About Us</a>
+      <a href={basePath + '/service-areas'} class="block px-3 py-2.5 rounded-lg text-sm font-medium text-stone-600 hover:bg-arcadia-50 transition-colors">Service Areas</a>
+      <a href={basePath + '/quote'} class="block px-3 py-2.5 rounded-lg text-sm font-medium text-white bg-arcadia-600 hover:bg-arcadia-700 transition-colors text-center mt-2">Get a Free Quote</a>
     </div>
   </div>
 </nav>
