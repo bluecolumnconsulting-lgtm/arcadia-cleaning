@@ -1,12 +1,12 @@
 ---
-// Hero with tub photo
+import heroImage from '../images/hero-tub.jpg'
 ---
 
 <section class="relative min-h-[85vh] flex items-center overflow-hidden bg-arcadia-900 pt-16 md:pt-20">
   <!-- Background image -->
   <div class="absolute inset-0">
     <div class="absolute inset-0 bg-gradient-to-r from-arcadia-900/85 via-arcadia-900/60 to-transparent z-10"></div>
-    <img src="/images/hero-tub.jpg" alt="Modern bathroom with freestanding bathtub" class="w-full h-full object-cover" />
+    <img src={heroImage.src} alt="Modern bathroom with freestanding bathtub" class="w-full h-full object-cover" />
   </div>
 
   <div class="container-wide relative z-20 py-20 md:py-32">

@@ -3,6 +3,12 @@ import Layout from '../layouts/Layout.astro'
 import Nav from '../components/Nav.astro'
 import QuoteCalculator from '../components/QuoteCalculator.astro'
 import Footer from '../components/Footer.astro'
+import kitchenImage from '../images/residential-kitchen.jpg'
+import bedroomImage from '../images/residential-bedroom.jpg'
+import twoBedsImage from '../images/residential-two-beds.jpg'
+import windowTubImage from '../images/residential-window-tub.jpg'
+import countertopImage from '../images/residential-countertop.jpg'
+import diningImage from '../images/residential-dining.jpg'
 ---
 
 <Layout title="Residential Cleaning" description="Professional residential cleaning services in the Phoenix Valley — standard, deep, move-in/out, recurring housekeeping, and property management turnovers." canonical="https://arcadiacleanpros.com/residential/">
@@ -24,7 +30,7 @@ import Footer from '../components/Footer.astro'
         <!-- Standard -->
         <div id="standard" class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center scroll-mt-24">
           <div class="rounded-xl overflow-hidden shadow-sm h-72 order-2 lg:order-1">
-            <img src="/images/residential-kitchen.jpg" alt="Kitchen countertop being scrubbed clean" class="w-full h-full object-cover" />
+            <img src={kitchenImage.src} alt="Kitchen countertop being scrubbed clean" class="w-full h-full object-cover" />
           </div>
           <div class="order-1 lg:order-2">
             <h2 class="text-2xl md:text-3xl font-serif font-semibold text-arcadia-800 mb-4">Standard House Cleaning</h2>
@@ -53,14 +59,14 @@ import Footer from '../components/Footer.astro'
             <a href="/quote" class="btn-primary">Get a Free Quote</a>
           </div>
           <div class="rounded-xl overflow-hidden shadow-sm h-72">
-            <img src="/images/residential-bedroom.jpg" alt="Bedroom with plantation shutters" class="w-full h-full object-cover" />
+            <img src={bedroomImage.src} alt="Bedroom with plantation shutters" class="w-full h-full object-cover" />
           </div>
         </div>
 
         <!-- Move In/Out -->
         <div id="move" class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center scroll-mt-24">
           <div class="rounded-xl overflow-hidden shadow-sm h-72 order-2 lg:order-1">
-            <img src="/images/residential-two-beds.jpg" alt="Bedroom with two beds" class="w-full h-full object-cover" />
+            <img src={twoBedsImage.src} alt="Bedroom with two beds" class="w-full h-full object-cover" />
           </div>
           <div class="order-1 lg:order-2">
             <h2 class="text-2xl md:text-3xl font-serif font-semibold text-arcadia-800 mb-4">Move-In & Move-Out Cleaning</h2>
@@ -89,14 +95,14 @@ import Footer from '../components/Footer.astro'
             <a href="/quote" class="btn-primary">Get a Free Quote</a>
           </div>
           <div class="rounded-xl overflow-hidden shadow-sm h-72">
-            <img src="/images/residential-window-tub.jpg" alt="Bathroom with arched window and plants" class="w-full h-full object-cover" />
+            <img src={windowTubImage.src} alt="Bathroom with arched window and plants" class="w-full h-full object-cover" />
           </div>
         </div>
 
         <!-- Property Management -->
         <div id="property" class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center scroll-mt-24">
           <div class="rounded-xl overflow-hidden shadow-sm h-72 order-2 lg:order-1">
-            <img src="/images/residential-countertop.jpg" alt="Bathroom countertop with sink and chrome faucet" class="w-full h-full object-cover" />
+            <img src={countertopImage.src} alt="Bathroom countertop with sink and chrome faucet" class="w-full h-full object-cover" />
           </div>
           <div class="order-1 lg:order-2">
             <h2 class="text-2xl md:text-3xl font-serif font-semibold text-arcadia-800 mb-4">Property Management & Turnovers</h2>

@@ -1,4 +1,6 @@
 ---
+import bathroomImage from '../images/residential-bathroom-wide.jpg'
+
 const targets = [
   'Office Buildings', 'Retail Establishments', 'Property Managers',
   'Apartment Communities', 'General Contractors', 'Commercial Facilities',
@@ -10,7 +12,7 @@ const targets = [
   <div class="container-wide">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-16">
       <div class="order-2 lg:order-1 rounded-xl overflow-hidden shadow-lg h-80 lg:h-96">
-        <img src="/images/residential-bathroom-wide.jpg" alt="Spacious bathroom with double vanity and freestanding tub" class="w-full h-full object-cover" />
+        <img src={bathroomImage.src} alt="Spacious bathroom with double vanity and freestanding tub" class="w-full h-full object-cover" />
       </div>
       <div class="order-1 lg:order-2">
         <p class="text-arcadia-600 text-sm font-medium tracking-widest uppercase mb-3">Commercial Cleaning</p>

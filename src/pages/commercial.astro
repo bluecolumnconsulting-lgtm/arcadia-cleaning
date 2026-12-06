@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro'
 import Nav from '../components/Nav.astro'
 import CommercialForm from '../components/CommercialForm.astro'
 import Footer from '../components/Footer.astro'
+import vanityImage from '../images/residential-vanity.jpg'
+import diningImage from '../images/residential-dining.jpg'
 ---
 
 <Layout title="Commercial Cleaning" description="Professional commercial cleaning services for Phoenix Valley businesses — offices, retail, medical practices, property managers, and more." canonical="https://arcadiacleanpros.com/commercial/">
@@ -31,7 +33,7 @@ import Footer from '../components/Footer.astro'
           </ul>
         </div>
         <div class="rounded-xl overflow-hidden shadow-sm h-80">
-          <img src="/images/residential-vanity.jpg" alt="Bathroom with double vanity and glass shower" class="w-full h-full object-cover" />
+          <img src={vanityImage.src} alt="Bathroom with double vanity and glass shower" class="w-full h-full object-cover" />
         </div>
       </div>
 
