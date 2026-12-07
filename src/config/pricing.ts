@@ -22,7 +22,6 @@ export interface PricingConfig {
   frequencyDiscounts: Record<string, number>       // "weekly" | "biweekly" | "monthly" | "one-time"
   conditionMultipliers: Record<string, number>     // "well-maintained" | "average" | "heavy"
   bathroomRate: number
-  bedroomRate: number
   minimumCharge: number
   commercialHourlyRate: number
   commercialMinimumHours: number
@@ -31,30 +30,35 @@ export interface PricingConfig {
 
 export const PRICING: PricingConfig = {
   // ── Residential cleaning tiers ──
+  // Pricing based on market research (Dec 2026):
+  //   Standard 1-2 BR: $120-$149 | 3 BR: $150-$189 | 4+ BR: $190-$249
+  //   Deep: +$50-$80 over standard range
+  //   Move-out: $200-$350
+  //   Recurring discounts: biweekly 10% | weekly 15%
   tiers: {
     standard: {
       label: 'Standard House Cleaning',
-      baseRate: 89,
-      pricePerSqFt: 0.08,
-      description: 'General tidying, dusting, vacuuming, mopping, and surface cleaning.',
+      baseRate: 135,
+      pricePerSqFt: 0,
+      description: 'General tidying, dusting, vacuuming, mopping, and surface cleaning. Rates from $120 for 1-2 bedroom homes.',
     },
     deep: {
       label: 'Deep Cleaning',
-      baseRate: 159,
-      pricePerSqFt: 0.15,
-      description: 'Thorough cleaning of every surface, inside cabinets, baseboards, and fixtures.',
+      baseRate: 200,
+      pricePerSqFt: 0,
+      description: 'Thorough cleaning of every surface, inside cabinets, baseboards, and fixtures. $50-$80 premium over standard cleaning.',
     },
     moveInOut: {
       label: 'Move-In / Move-Out',
-      baseRate: 189,
-      pricePerSqFt: 0.18,
-      description: 'Comprehensive cleaning for moving residents — empty homes a specialty.',
+      baseRate: 275,
+      pricePerSqFt: 0,
+      description: 'Comprehensive cleaning for moving residents — empty homes a specialty. Rates from $200-$350.',
     },
     recurring: {
       label: 'Recurring Housekeeping',
-      baseRate: 79,
-      pricePerSqFt: 0.07,
-      description: 'Regular maintenance cleaning on your schedule — weekly, biweekly, or monthly.',
+      baseRate: 135,
+      pricePerSqFt: 0,
+      description: 'Regular maintenance cleaning on your schedule — weekly, biweekly, or monthly. Save 10-15% with recurring plans.',
     },
     commercial: {
       label: 'Commercial & Office',
@@ -104,9 +108,8 @@ export const PRICING: PricingConfig = {
   },
 
   // ── Per-unit rates ──
-  bathroomRate: 25,
-  bedroomRate:  20,
-  minimumCharge: 89,
+  bathroomRate: 15,
+  minimumCharge: 120,
 
   // ── Commercial ──
   commercialHourlyRate: 45,
@@ -114,6 +117,19 @@ export const PRICING: PricingConfig = {
 
   // ── Post-construction ──
   postConstructionRate: 0.35,
+}
+
+// ── Get bedroom-based base rate for standard cleaning ──
+function getStandardBase(bedrooms: number): number {
+  // Market-researched ranges:
+  //   1-2 BR: $120-$149 (midpoint ~$135)
+  //   3 BR:   $150-$189 (midpoint ~$170)
+  //   4+ BR:  $190-$249 (midpoint ~$220)
+  if (bedrooms <= 1) return 120
+  if (bedrooms === 2) return 145
+  if (bedrooms === 3) return 170
+  if (bedrooms === 4) return 200
+  return 235  // 5+ bedrooms
 }
 
 // ── Helper: Calculate residential estimate ──
@@ -126,15 +142,51 @@ export function calculateResidentialEstimate(params: {
   condition: string
   addOnIds: string[]
 }): { subtotal: number; discount: number; addOnsTotal: number; total: number } {
-  const { sqft, bedrooms, bathrooms, cleaningType, frequency, condition, addOnIds } = params
+  const { bedrooms, bathrooms, cleaningType, frequency, condition, addOnIds } = params
 
   const tier = PRICING.tiers[cleaningType]
   if (!tier) return { subtotal: 0, discount: 0, addOnsTotal: 0, total: 0 }
 
-  const sqftCost = sqft * tier.pricePerSqFt
-  const bedroomCost = bedrooms * PRICING.bedroomRate
+  // Determine base price based on bedroom count and cleaning type
+  let basePrice: number
+
+  switch (cleaningType) {
+    case 'standard': {
+      basePrice = getStandardBase(bedrooms)
+      break
+    }
+    case 'deep': {
+      // Deep cleaning = standard base + $65 surcharge (mid of $50-$80 range)
+      basePrice = getStandardBase(bedrooms) + 65
+      break
+    }
+    case 'moveInOut': {
+      // Move-out: $200-$350 range, scaled by bedrooms
+      if (bedrooms <= 1) basePrice = 200
+      else if (bedrooms === 2) basePrice = 250
+      else if (bedrooms === 3) basePrice = 300
+      else basePrice = 350
+      break
+    }
+    case 'recurring': {
+      basePrice = getStandardBase(bedrooms)
+      break
+    }
+    case 'propertyManagement': {
+      basePrice = getStandardBase(bedrooms) + 30
+      break
+    }
+    default: {
+      // Fall through for sqft-based tiers (postConstruction, commercial)
+      const sqft = params.sqft || 0
+      basePrice = tier.baseRate + sqft * tier.pricePerSqFt
+      break
+    }
+  }
+
+  // Add bathroom contribution
   const bathroomCost = bathrooms * PRICING.bathroomRate
-  const subtotal = Math.max(PRICING.minimumCharge, sqftCost + bedroomCost + bathroomCost)
+  const subtotal = Math.max(PRICING.minimumCharge, basePrice + bathroomCost)
 
   const conditionMultiplier = PRICING.conditionMultipliers[condition] ?? 1.0
   const adjusted = subtotal * conditionMultiplier
