@@ -7,11 +7,15 @@ import Footer from '../components/Footer.astro'
 <Layout title="Post-Construction Cleaning" description="Professional post-construction cleaning services in the Phoenix Valley. Construction dust removal, debris cleanup, and final detail cleaning." canonical="https://arcadiacleanpros.com/post-construction/">
 <Nav />
 <main>
-  <section class="pt-28 pb-16 md:pt-36 md:pb-20 bg-arcadia-800 text-white">
-    <div class="container-wide">
+  <section class="relative min-h-[50vh] flex items-center overflow-hidden bg-arcadia-900 pt-20 md:pt-24">
+    <div class="absolute inset-0">
+      <img src="/images/post-construction-hero.png" alt="Post-construction kitchen" class="w-full h-full object-cover" />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-t from-arcadia-900/80 via-arcadia-900/40 to-transparent z-10"></div>
+    <div class="container-wide relative z-20 py-20 md:py-28">
       <p class="text-gold-300 text-sm font-medium tracking-widest uppercase mb-3">Post-Construction</p>
-      <h1 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight mb-6">Post-Construction Cleaning</h1>
-      <p class="text-stone-300 text-lg leading-relaxed max-w-2xl">After the dust settles — literally. We handle the final cleanup so your new space is move-in ready.</p>
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight mb-6 text-white">Post-Construction Cleaning</h1>
+      <p class="text-stone-200 text-lg leading-relaxed max-w-2xl">From a construction site to a move-in ready space. We handle the final cleanup — dust, debris, and every last detail.</p>
     </div>
   </section>
 
