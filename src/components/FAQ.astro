@@ -1,5 +1,24 @@
 ---
+// Generate a stable nonce for FAQPage schema IDs
+const faqSchemaIds = (index) => `#faq-${index + 1}`
+
 const faqs = [
+  {
+    q: 'How much does house cleaning cost in Queen Creek?',
+    a: 'Prices in Queen Creek typically range from $120 to $180 for a standard cleaning of a 1,500-2,500 sq ft home, depending on the number of bedrooms, bathrooms, and your home\'s current condition. New-construction homes often cost less because they\'re well-maintained, while deeper cleans or larger homes run higher. Use our online quote calculator for an instant estimate tailored to your specific Queen Creek home.',
+  },
+  {
+    q: 'What\'s included in a standard house cleaning?',
+    a: 'Our standard house cleaning includes dusting all surfaces (furniture, shelves, baseboards, window sills), vacuuming and mopping all floors, cleaning and sanitizing bathrooms (toilets, showers, tubs, sinks, mirrors), wiping kitchen counters and appliance exteriors, tidying common areas, emptying trash bins, and spot-cleaning doors and light switches. Optional add-ons like interior fridge cleaning ($35), oven cleaning ($40), interior window washing ($25), and blind dusting ($20) are available for an additional fee.',
+  },
+  {
+    q: 'How often should I get my house professionally cleaned?',
+    a: 'It depends on your household. Biweekly (every two weeks) is our most popular plan — it keeps your home consistently clean without overdoing it. Weekly cleaning is ideal for larger families, pet owners, or busy professionals who want a constantly fresh home. Monthly cleaning works well for maintenance between deeper seasonal cleans. Single-visit cleanings are great for move-outs, special occasions, or a one-time reset. We can help you find the right schedule during your free quote.',
+  },
+  {
+    q: 'Do you offer recurring cleaning discounts?',
+    a: 'Yes! We reward recurring customers with automatic discounts on every visit: 15% off for weekly service, 10% off for biweekly service, and 5% off for monthly service. Your discount is applied automatically from your first recurring visit — no coupons, expiration dates, or hidden terms. Just select your preferred frequency during your quote request.',
+  },
   {
     q: 'How is your pricing determined?',
     a: 'Pricing is based on your property size, number of rooms, cleaning type, frequency, and condition. We provide transparent upfront estimates through our online calculator — no hidden fees or surprise charges.',
@@ -30,10 +49,26 @@ const faqs = [
   },
   {
     q: 'What areas do you serve?',
-    a: 'We serve Phoenix, Scottsdale, Paradise Valley, Gilbert, Chandler, Mesa, Tempe, Queen Creek, San Tan Valley, and Apache Junction. If you\'re nearby but not listed, reach out — we may be able to help.',
+    a: 'We serve Phoenix, Scottsdale, Paradise Valley, Gilbert, Chandler, Mesa, Tempe, Queen Creek, San Tan Valley, and Apache Junction. Whether you\'re in a new Queen Creek development or a North Phoenix office, we provide professional cleaning throughout the Valley. If you\'re nearby but not listed, reach out — we may be able to help.',
   },
 ]
 ---
+
+<!-- FAQPage Structured Data for AI search visibility -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://arcadiacleanpros.com/faq/",
+  "mainEntity": faqs.map((faq, i) => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.a
+    },
+    "url": `https://arcadiacleanpros.com/faq/${faqSchemaIds(i)}`
+  }))
+})} />
 
 <section class="section-padding bg-warm">
   <div class="container-wide max-w-3xl">
@@ -42,17 +77,17 @@ const faqs = [
       <h2 class="section-title mb-4">Frequently Asked Questions</h2>
     </div>
 
-    <div class="space-y-3">
+    <div class="space-y-3" itemscope="" itemtype="https://schema.org/FAQPage">
       {faqs.map((faq, i) => (
-        <details class="card group open:shadow-md transition-all cursor-pointer">
-          <summary class="flex items-center justify-between gap-4 text-base font-medium text-arcadia-800 py-1 cursor-pointer list-none">
+        <details class="card group open:shadow-md transition-all cursor-pointer" id={`faq-${i + 1}`} itemscope="" itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <summary class="flex items-center justify-between gap-4 text-base font-medium text-arcadia-800 py-1 cursor-pointer list-none" itemprop="name">
             <span>{faq.q}</span>
             <svg class="w-5 h-5 text-stone-400 shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
             </svg>
           </summary>
-          <div class="mt-3 pt-3 border-t border-stone-100">
-            <p class="text-sm text-stone-600 leading-relaxed">{faq.a}</p>
+          <div class="mt-3 pt-3 border-t border-stone-100" itemscope="" itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-sm text-stone-600 leading-relaxed" itemprop="text">{faq.a}</p>
           </div>
         </details>
       ))}

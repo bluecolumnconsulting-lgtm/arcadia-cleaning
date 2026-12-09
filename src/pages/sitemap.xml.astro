@@ -1,0 +1,14 @@
+---
+// Sitemap index — many crawlers check /sitemap.xml by convention
+// This points crawlers to the full sitemap-index.xml
+const siteUrl = 'https://arcadiacleanpros.com'
+---
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{siteUrl}/</loc>
+    <lastmod>{new Date().toISOString().split('T')[0]}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
